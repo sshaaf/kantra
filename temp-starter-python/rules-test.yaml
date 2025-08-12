@@ -1,0 +1,23 @@
+- ruleID: {{PROJECT_NAME}}-example-rule
+  description: Example rule for {{PROJECT_NAME}} project
+  labels:
+    - example
+    - {{PROJECT_TYPE}}
+  message: This is an example rule for {{PROJECT_TYPE}} projects
+  when:
+    hasFile:
+      pattern: ".*\\.py$"
+    and:
+      - hasFile:
+          pattern: ".*HelloWorld.*"
+  tests:
+    - name: should-detect-hello-world-file
+      input:
+        - path: tests/data/HelloWorld.py
+          content: |
+            def hello_world():
+                print("Hello, World!")
+                return "Hello from Python!"
+
+            if __name__ == "__main__":
+                hello_world()

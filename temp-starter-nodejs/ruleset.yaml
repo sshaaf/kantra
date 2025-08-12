@@ -1,0 +1,10 @@
+apiVersion: analyzer.konveyor.io/v1
+kind: Ruleset
+metadata:
+  name: {{PROJECT_NAME}}-ruleset
+  description: Ruleset for {{PROJECT_NAME}} project analysis
+spec:
+  rules:
+    - rules.yaml
+  tests:
+    - rules-test.yaml
